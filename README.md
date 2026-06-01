@@ -196,9 +196,9 @@ os.environ['WDM_CACHE_TIME'] = '5'
 
 - **作者**: 御风
 - **Email**: eternallyyf@163.com
-- **项目地址**: [Gitee](https://gitee.com/Joker_JH/webdrivermanagercn)
+- **项目地址**: [Gitee](https://gitee.com/asjh-yf/webdrivermanagercn)
 
-如果在使用过程中遇到任何问题，欢迎提交 [Issue](https://gitee.com/Joker_JH/webdrivermanagercn/issues)！
+如果在使用过程中遇到任何问题，欢迎提交 [Issue](https://gitee.com/asjh-yf/webdrivermanagercn/issues)！
 
 ---
 
