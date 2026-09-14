@@ -1,10 +1,13 @@
+from typing import Optional
+
 from webdrivermanager_cn.core.mirror_manager import MirrorType
+from webdrivermanager_cn.core.os_manager import OSSystemType
 from webdrivermanager_cn.driver.chrome import ChromeDriver
 
 
 class ChromeDriverManager:
-    def __init__(self, version='latest', path=None):
-        self.__driver = ChromeDriver(version=version, path=path)
+    def __init__(self, version='latest', path=None, os_info: Optional[OSSystemType] = None):
+        self.__driver = ChromeDriver(version=version, path=path, os_info=os_info)
 
     @property
     def driver(self):
@@ -45,8 +48,8 @@ class ChromeDriverManager:
 
 
 class ChromeDriverManagerAliMirror:
-    def __init__(self, version='latest', path=None):
-        self.manager = ChromeDriverManager(version=version, path=path)
+    def __init__(self, version='latest', path=None, os_info: Optional[OSSystemType] = None):
+        self.manager = ChromeDriverManager(version=version, path=path, os_info=os_info)
         self.manager.set_ali_mirror()
 
     def install(self) -> str:
@@ -54,8 +57,8 @@ class ChromeDriverManagerAliMirror:
 
 
 class ChromeDriverManagerHuaweiMirror:
-    def __init__(self, version='latest', path=None):
-        self.manager = ChromeDriverManager(version=version, path=path)
+    def __init__(self, version='latest', path=None, os_info: Optional[OSSystemType] = None):
+        self.manager = ChromeDriverManager(version=version, path=path, os_info=os_info)
         self.manager.set_huawei_mirror()
 
     def install(self) -> str:

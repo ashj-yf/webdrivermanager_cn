@@ -1,3 +1,5 @@
+from typing import Optional
+
 from webdrivermanager_cn.core.driver import DriverManager, DriverType
 from webdrivermanager_cn.core.mirror_manager import MirrorType
 from webdrivermanager_cn.core.os_manager import OSType
@@ -5,7 +7,7 @@ from webdrivermanager_cn.core.version_manager import VersionManager, Geckodriver
 
 
 class Geckodriver(DriverManager):
-    def __init__(self, version='latest', path=None, mirror_type: MirrorType = None):
+    def __init__(self, version='latest', path=None, mirror_type: Optional[MirrorType] = None):
         super().__init__(
             driver_name=DriverType.firefox,
             version=version,
@@ -19,7 +21,7 @@ class Geckodriver(DriverManager):
 
     @property
     def download_url(self) -> str:
-        mirror = self.mirror.mirror_url()
+        mirror = self.mirror.mirror_url().value
         return f'{mirror}/{self.download_version}/{self.get_driver_name}'
 
     @property
@@ -34,6 +36,5 @@ class Geckodriver(DriverManager):
         if self.os_manager.is_aarch64:
             os_type_suffix = '-aarch64'
         elif os_type == OSType.MAC:
-            os_type_suffix = ''
-            os_type = 'macos'
-        return f'{os_type}{os_type_suffix}'
+            return 'macos'
+        return f'{os_type.value}{os_type_suffix}'

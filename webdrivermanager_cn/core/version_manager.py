@@ -2,6 +2,8 @@ import os
 import re
 import subprocess
 from abc import ABC, abstractmethod
+from enum import Enum
+from typing import Optional
 
 from packaging import version as vs
 
@@ -12,7 +14,7 @@ from webdrivermanager_cn.core.os_manager import OSManager, OSType
 from webdrivermanager_cn.core.request import request_get
 
 
-class ClientType:
+class ClientType(Enum):
     Chrome = "google-chrome"
     Edge = "edge"
     Firefox = "firefox"
@@ -110,7 +112,7 @@ class GetClientVersion(LogMixin):
 
 
 class VersionManager(ABC):
-    def __init__(self, version="", mirror_type: MirrorType = None):
+    def __init__(self, version="", mirror_type: Optional[MirrorType] = None):
         self.__version = version
         self.__mirror_type = mirror_type
 
@@ -157,9 +159,11 @@ class VersionManager(ABC):
     @property
     def get_local_version(self):
         env = Env()
-        if not env.get(self.client_type):
-            env.set(self.client_type, GetClientVersion().get_version(self.client_type))
-        version = env.get(self.client_type)
+        # client_type 是 Enum，os.getenv 的 key 必须是 str，取 .value 作为环境变量名
+        env_key = self.client_type.value
+        if not env.get(env_key):
+            env.set(env_key, GetClientVersion().get_version(self.client_type))
+        version = env.get(env_key)
         return version if version and version.lower() != 'none' else None
 
     @property
@@ -168,7 +172,7 @@ class VersionManager(ABC):
 
 
 class ChromeDriverVersionManager(VersionManager, GetClientVersion):
-    def __init__(self, version="", mirror_type: MirrorType = None):
+    def __init__(self, version="", mirror_type: Optional[MirrorType]  = None):
         super().__init__(version, mirror_type)
 
     @property
@@ -181,7 +185,7 @@ class ChromeDriverVersionManager(VersionManager, GetClientVersion):
 
     @property
     def mirror_host(self):
-        return self.mirror.mirror_url(self.is_new_version)
+        return self.mirror.mirror_url(self.is_new_version).value
 
     @property
     def __get_effective_version(self):
@@ -207,7 +211,7 @@ class ChromeDriverVersionManager(VersionManager, GetClientVersion):
 
     @property
     def latest_version(self):
-        return request_get(self.mirror.latest_version_url).json()['channels']['Stable']['version']
+        return request_get(self.mirror.latest_version_url.value).json()['channels']['Stable']['version']
 
     @property
     def __version_list(self):
@@ -224,7 +228,7 @@ class ChromeDriverVersionManager(VersionManager, GetClientVersion):
 
         if parser.major >= 115:
             # 根据json获取符合版本的版本号
-            url = self.mirror.latest_past_version_url
+            url = self.mirror.latest_past_version_url.value
             try:
                 data = request_get(url).json()
                 return data['builds'][chrome_version]['version']
@@ -240,7 +244,7 @@ class ChromeDriverVersionManager(VersionManager, GetClientVersion):
 
 
 class GeckodriverVersionManager(GetClientVersion, VersionManager):
-    def __init__(self, version="", mirror_type: MirrorType = None):
+    def __init__(self, version="", mirror_type: Optional[MirrorType] = None):
         super().__init__(version, mirror_type)
 
     @property
@@ -261,5 +265,5 @@ class GeckodriverVersionManager(GetClientVersion, VersionManager):
 
     @property
     def latest_version(self):
-        data = request_get(self.mirror.latest_version_url).json()
+        data = request_get(self.mirror.latest_version_url.value).json()
         return list(data['geckodriver'].keys())[0]

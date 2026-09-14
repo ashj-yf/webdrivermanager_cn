@@ -4,12 +4,20 @@
 
 import platform
 import sys
+from enum import Enum
 
 
-class OSType:
+class OSType(Enum):
     LINUX = "linux"
     MAC = "mac"
     WIN = "win"
+
+class OSSystemType(Enum):
+    win_x86 = "win-x86"
+    win_x64 = "win-x64"
+    mac_x64 = "mac-x64"
+    mac_arm = "mac-arm"
+    linux_x64 = "linux-x64"
 
 
 class OSManager:
@@ -51,7 +59,7 @@ class OSManager:
         获取操作系统类型
         :return:
         """
-        return self._os_type if self._os_type else f"{self.get_os_name}{self.get_os_architecture}"
+        return self._os_type if self._os_type else f"{self.get_os_name.value}{self.get_os_architecture}"
 
     @staticmethod
     def is_arch(os_sys_type):

@@ -128,9 +128,8 @@ class DriverCacheManager(LogMixin):
                     data = json.load(f)
                 except JSONDecodeError:
                     data = None
-        data = data if data else {}
         # self.log.debug(f"缓存文件大小: {os.path.getsize(self.json_path)}")
-        return data
+        return data or {}
 
     def __dump_cache(self, data: dict):
         """

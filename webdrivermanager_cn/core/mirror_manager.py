@@ -1,16 +1,18 @@
 from abc import ABC, abstractmethod
+from enum import Enum
+from typing import Optional
 
 from webdrivermanager_cn.core.log_manager import LogMixin
 from webdrivermanager_cn.core.mirror_urls import AliMirror, HuaweiMirror, PublicMirror, VersionApi
 
 
-class MirrorType:
+class MirrorType(Enum):
     Ali = 'npmmirror.com'
     Huawei = 'huaweicloud.com'
 
 
 class MirrorManager(ABC, LogMixin):
-    def __init__(self, mirror_type: MirrorType = None):
+    def __init__(self, mirror_type: Optional[MirrorType] = None):
         self.__type = mirror_type
 
     @property
@@ -73,4 +75,4 @@ class EdgeDriverMirror(MirrorManager):
 
     @property
     def latest_version_url(self):
-        return f'{PublicMirror.EdgeDriverUrl}/LATEST_STABLE'
+        return f'{PublicMirror.EdgeDriverUrl.value}/LATEST_STABLE'
