@@ -14,7 +14,7 @@ class FileManager(LogMixin):
     文件管理、解压、获取driver路径
     """
 
-    def __init__(self, file_path, driver_name):
+    def __init__(self, file_path, driver_name, os_info=None):
         """
         文件管理
         :param file_path:
@@ -24,6 +24,14 @@ class FileManager(LogMixin):
         self.__unpack_path = None
         self.__path = file_path
         self.__unpack_obj = UnpackManager(self.__path)
+        self.__os_info=os_info
+
+    @property
+    def os_info(self):
+        print(11111, type(self.__os_info), self.__os_info)
+        if not self.__os_info:
+            self.__os_info = OSManager().get_os_name
+        return self.__os_info
 
     @property
     def file_name(self):
@@ -69,7 +77,7 @@ class FileManager(LogMixin):
         suffix = ''
         if self.__driver_name == "edgedriver":
             self.__driver_name = "msedgedriver"
-        if OSManager().get_os_name == OSType.WIN:
+        if OSType.WIN.value in self.os_info:
             suffix = '.exe'
         driver_name = self.__driver_name + suffix
         for i in self.unpack_list():

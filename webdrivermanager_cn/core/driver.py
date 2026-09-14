@@ -39,21 +39,21 @@ class DriverManager(EnvMixin, metaclass=abc.ABCMeta):
         self.driver_name = driver_name
         self.driver_version = version
         self.os_manager = OSManager()
-        self.__cache_manager = DriverCacheManager(root_dir=root_dir)
+        self.cache_manager = DriverCacheManager(root_dir=root_dir)
         self.__driver_path = os.path.join(
-            self.__cache_manager.root_dir,
+            self.cache_manager.root_dir,
             self.driver_name,
             self.download_version
         )
-        self.__cache_manager.driver_version = self.driver_version
-        self.__cache_manager.driver_name = self.driver_name
-        self.__cache_manager.download_version = self.download_version
+        self.cache_manager.driver_version = self.driver_version
+        self.cache_manager.driver_name = self.driver_name
+        self.cache_manager.download_version = self.download_version
         self.__mirror_type = mirror_type
         # self.log.info(f'获取WebDriver: {self.driver_name} - {self.download_version}')
 
     @property
     def cache_dir(self):
-        return self.__cache_manager.root_dir
+        return self.cache_manager.root_dir
 
     @property
     def mirror_type(self):
@@ -70,9 +70,9 @@ class DriverManager(EnvMixin, metaclass=abc.ABCMeta):
         获取 cache 中对应 WebDriver 的路径
         :return: path or None
         """
-        path = self.__cache_manager.get_cache(key='path')
+        path = self.cache_manager.get_cache(key='path')
         if path and os.path.exists(path):
-            self.__cache_manager.set_read_cache_date()
+            self.cache_manager.set_read_cache_date()
             return path
         return None
 
@@ -92,12 +92,12 @@ class DriverManager(EnvMixin, metaclass=abc.ABCMeta):
         :param path: 解压后的driver全路径
         :return: None
         """
-        self.__cache_manager.set_cache(
+        self.cache_manager.set_cache(
             version=self.download_version,
             download_time=f"{get_time('%Y%m%d')}",
             path=path,
         )
-        self.__cache_manager.set_read_cache_date()
+        self.cache_manager.set_read_cache_date()
 
     @property
     @abc.abstractmethod
@@ -141,7 +141,7 @@ class DriverManager(EnvMixin, metaclass=abc.ABCMeta):
         :return: abs path
         """
         download_path = DownloadManager().download_file(self.download_url, self.__driver_path)
-        file = FileManager(download_path, self.driver_name)
+        file = FileManager(download_path, self.driver_name, os_info=self.os_info)
         file.unpack()
         return file.driver_path
 
@@ -162,7 +162,7 @@ class DriverManager(EnvMixin, metaclass=abc.ABCMeta):
                 self.__set_cache(driver_path)
             except RequestException as e:
                 raise Exception(f"下载WebDriver: {self.driver_name}-{self.download_version} 失败！-- {e}")
-            self.__cache_manager.clear_cache_path()
+            self.cache_manager.clear_cache_path()
 
         os.chmod(driver_path, 0o755)
         self.log.info(f'获取 {self.driver_name}-{self.os_info} - {self.download_version} - {driver_path}')

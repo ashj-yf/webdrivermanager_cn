@@ -55,7 +55,14 @@ class ChromeDriver(DriverManager):
         is_new_version = self.version_manager.is_new_version
         if os_type == 'mac':
             # chromedriver 新版本命名为 mac-arm64/mac-x64，旧版本为 mac64_m1/mac64
-            return 'mac-arm64' if is_new_version else ('mac64_m1' if sys_type == 'arm' else 'mac64')
-        if os_type == 'win':
-            return 'win64' if is_new_version and sys_type == 'x64' else 'win32'
-        return 'linux64'
+            if sys_type == 'arm':
+                os_info = 'mac-arm64' if is_new_version else 'mac64_m1'
+            else:
+                os_info = 'mac-x64' if is_new_version else 'mac64'
+        elif os_type == 'win':
+            os_info = 'win64' if is_new_version and sys_type == 'x64' else 'win32'
+        else:
+            os_info = 'linux64'
+        self.cache_manager.os_name = os_info
+        self.log.debug(f'os_info: {os_info}')
+        return os_info

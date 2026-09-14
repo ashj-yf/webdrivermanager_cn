@@ -7,7 +7,8 @@ base_path = os.getcwd()
 
 
 class TestDownloadPastVersion:
-    def teardown_method(self):
+    @staticmethod
+    def teardown_method():
         if os.path.exists(base_path):
             shutil.rmtree(base_path)
 

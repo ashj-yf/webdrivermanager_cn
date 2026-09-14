@@ -29,6 +29,7 @@ class DriverCacheManager(LogMixin):
         self.__driver_version = None
         self.__download_version = None
         self.__lock = FileLock(f'{self.json_path}.lock')
+        self.__os_name = OSManager().get_os_name.value
 
     @property
     def root_dir(self):
@@ -103,7 +104,11 @@ class DriverCacheManager(LogMixin):
 
     @property
     def os_name(self):
-        return OSManager().get_os_name
+        return self.__os_name
+
+    @os_name.setter
+    def os_name(self, value):
+        self.__os_name = value
 
     @property
     def __json_exist(self):
