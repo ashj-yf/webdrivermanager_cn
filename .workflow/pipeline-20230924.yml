@@ -99,10 +99,11 @@ triggers:
   trigger: auto
   push:
     tags:
-      prefix: []
+      prefix:
+      - v
       precise: []
-      include:
-      - v\d+\.\d+\.\d+
+      include: []
+  pr: {}
 notify: []
 variables:
   global:
