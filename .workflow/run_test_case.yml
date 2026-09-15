@@ -16,7 +16,8 @@ stages:
     - pip install -r requirements.txt -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
     - ""
     - '# Python单元测试默认命令'
-    - pytest --html=report/index.html
+    - mkdir -p report
+    - pytest --html=report/index.html --self-contained-html
     report:
       path: report
       index: index.html
