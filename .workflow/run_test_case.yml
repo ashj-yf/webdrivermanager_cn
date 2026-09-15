@@ -21,6 +21,10 @@ stages:
     - ""
     - '# Python单元测试默认命令'
     - mkdir -p report
+    - ls -al
+    - ""
+    - 'ls -al report '
+    - ""
     - pytest --html=report/index.html --self-contained-html
     report:
       path: report
