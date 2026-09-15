@@ -9,8 +9,7 @@ base_path = os.getcwd()
 class TestDownloadPastVersion:
     @staticmethod
     def teardown_method():
-        if os.path.exists(base_path):
-            shutil.rmtree(base_path)
+        shutil.rmtree(os.path.join(base_path, '.webdriver'))
 
     def test_download_chromedriver_past_version(self):
         version = '95.0.4638.10'
