@@ -18,12 +18,8 @@ class TestClearWebDriver:
         path = cm.install()
         assert os.path.exists(path), 'WebDriver下载失败'
 
-        cache_manager = DriverCacheManager(root_dir=self.path)
-        cache_manager.driver_name = DriverType.chrome
-        cache_manager.download_version = self.version
-
+        cache_manager = cm.driver.cache_manager
         cache_manager.set_cache(last_read_time="20200101")
-
         cache_manager.clear_cache_path()
 
         assert not os.path.exists(path), 'WebDriver清理失败'
