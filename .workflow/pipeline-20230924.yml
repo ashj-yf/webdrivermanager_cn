@@ -99,9 +99,10 @@ triggers:
   trigger: auto
   push:
     tags:
-      # 使用 include 列表配合通配符 v*
-      include:
-        - "v*"
+      prefix:
+      - v
+      precise: []
+      include: []
 notify: []
 variables:
   global:
