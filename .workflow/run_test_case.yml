@@ -43,6 +43,9 @@ stages:
       custom: ""
     strategy:
       retry: "0"
+      resource:
+        cpu: "2"
+        memory: "4"
 triggers:
   trigger: auto
   push:
