@@ -102,7 +102,6 @@ triggers:
       # 使用 include 列表配合通配符 v*
       include:
         - "v*"
-  pr: {}
 notify: []
 variables:
   global:
